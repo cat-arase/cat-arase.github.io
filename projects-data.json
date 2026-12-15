@@ -280,11 +280,11 @@
       "briefDescription": "Life-theme injection molded yo-yo"
     },
      {
-      "id": "softball-field-gift",
+      "id": "router-and-laser",
       "title": "Router and Laser Work",
       "category": ["fun"],
       "year": 2022,
-      "thumbnail": "projects/softball-field-gift/thumbnail.jpg",
+      "thumbnail": "projects/router-and-laser/thumbnail.jpg",
       "tags": ["CAD", "CAM", "CNC Routing", "Laser Cutting", "Gift", "Design"],
       "briefDescription": "Softball senior gift"
     },
