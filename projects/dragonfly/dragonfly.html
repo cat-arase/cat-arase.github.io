@@ -2,7 +2,7 @@
 <html>
 <head>
     <title>Dragonfly - Cat Arase Portfolio</title>
-
+ 
     <link rel="stylesheet" href="../../styles.css">
     <style>
         .project-header {
@@ -64,7 +64,6 @@
         .image-grid-item img,
         .image-grid-item video {
             width: 100%;
-            max-width: 280px;
             height: auto;
             display: block;
             margin: 0 auto;
@@ -102,27 +101,36 @@
         <h2>Dragonfly (2022)</h2>
         <div id="project-tags" class="project-tags-container"></div>
 
+
         <div class="project-header">
             <div>
-                <img src="/projects/dragonfly/thumbnail.jpg" alt="Dragonfly" class="project-header-image">
+                <img src="thumbnail.jpg" alt="Dragonfly" class="project-header-image">
                 <div class="image-caption">Dragonfly next to a quarter for scale</div>
             </div>
 
             <div class="project-info">
                 <h3>Description</h3>
-                <p>This nano robot is my research project with the Soft and Micro Robotics lab. I also used it for my thesis.</p>
-                
-                <h3>Lessons Learned</h3>
-                <p>The robot will be used to test control of a dragonfly like robot. It uses 4 soft actuators, which expand and contract in order to move the wings. The wings on this bot are placed at an angle, which differs from other robots the lab has created. It’s very tiny.</p>
+                <p>This nano robot is my research project with the Soft and Micro Robotics lab. I also used it for my thesis. The robot will be used to test control of a dragonfly like robot. It uses 4 soft actuators, which expand and contract in order to move the wings. The wings on this bot are placed at an angle, which differs from other robots the lab has created. It’s very tiny.</p>
             </div>
         </div>
 
+        <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Project Images</h3>
+        
+        <div class="image-grid">
+
+            <div class="image-grid-item">
+                <img src="friends.jpg" alt="Friends and boat">
+                <div class="image-caption">Cowyak and friends!</div>
+            </div>
+
+        
+        </div>
         <script>
             fetch('/projects-data.json')
                 .then(response => response.json())
                 .then(data => {
                     const projects = data.projects || data;
-                    const currentProject = projects.find(p => p.id === 'clock');
+                    const currentProject = projects.find(p => p.id === 'hammering-robot');
                     
                     if (currentProject && currentProject.tags) {
                         const tagsDiv = document.getElementById('project-tags');
@@ -134,6 +142,7 @@
                 });
         </script>
     </div>
+
 
     <div id="project-nav"></div>
     <script src="/project-nav.js"></script>
