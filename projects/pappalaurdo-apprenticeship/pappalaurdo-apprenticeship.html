@@ -1,1 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pappalardo Apprenticeship - Cat Arase Portfolio</title>
 
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        .project-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin: 2rem 0;
+        }
+
+        .project-header > div:first-child {
+            display: flex;
+            flex-direction: column;
+        }
+    
+        .project-header-image {
+            width: 100%;
+            height: auto;
+            background-color: #e0e0e0;
+        }
+
+        .project-info h3 {
+            color: #1a1a1a;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .project-info p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #000000;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #000000;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            opacity: 0.6;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .image-grid-item {
+            text-align: center;
+        }
+
+        .image-grid-item img,
+        .image-grid-item video {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            background-color: #e0e0e0;
+        }
+
+        .image-grid-item:nth-child(3) {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+        }
+
+        .image-grid-item:nth-child(3) video {
+            max-width: 600px;
+        }
+
+        .image-caption {
+            font-size: 0.95rem;
+            color: #666666;
+            font-style: italic;
+            margin-top: 0.75rem;
+            padding: 0 0.5rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body data-project="pappalaurdo-apprenticeship">
+    <!-- LOAD HEADER -->
+    <div id="header"></div>
+
+    <script>
+        fetch('../../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+    </script>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">        
+        <div class="project-title-row">
+            <div id="project-prev" class="project-nav-slot"></div>
+            <div id="project-category"></div>
+            <div id="project-next" class="project-nav-slot"></div>
+        </div>
+        
+        <h2>Pappalardo Apprenticeship (2022)</h2>
+        <div id="project-tags" class="project-tags-container"></div>
+
+
+        <div class="project-header">
+            <div>
+                <img src="thumbnail.jpeg" alt="Competition day" class="project-header-image">
+                <div class="image-caption">Competition day! Unfortunetly not in this picture because I had covid</div>
+            </div>
+
+            <div class="project-info">
+                
+                <h3>Description</h3>
+                <p>I worked to TA MIT’s 2.007 class in the spring of 2022 where I helped students design and build their robots. I also assisted in the wiring of the game boards. </p>
+                <h3>Course description taken from MechE Website</h3>
+              <p>The Pappalardo Apprentice series is designed to further develop fabrication skills, and provide mentor training and opportunities for peer-to-peer mentoring. Our objective is to push the boundaries of the lab experience, further developing your skills and the workspace as one of the safest, most productive, positive, and creative labs on campus. The program has two primary areas of emphasis: </p>
+              <p>1. Peer mentoring. You will be an undergraduate lab assistant for 2.007. This will require signing-on to a regularly scheduled 2.007 lab section and an additional three-hour lab block, to assist 2.007 students with fabrication, including machining, hand-tool use, materials and supplies assistance, brainstorming, and general peer-to-peer support.</p>
+              <p>2. Project work (see windlass casting & stirling engine). Apprentices will participate in a series of seminars and clinics to refresh and further their fabrication knowledge and hands-on skills, including mill and lathe use, CAD/CAM, patternmaking, and casting (for senior project). Weekly seminars and practicum cover a variety of topics such as shop best practices, machine setup, chip formation, fixturing, material selection, and physical metallurgy. Junior apprentices will fabricate a Stirling engine and returning senior apprentices will focus on copper alloys, continuing to fabricate a replica of an 1899 anchor windlass from the Herreshoff Manufacturing Company, used on the famous New York 70 class sloops. Lab use for project work will be scheduled around 2.007 and requires apprentices to be largely self-directed. </p>
+            </div>
+        </div>
+
+      <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Images</h3>
+
+        <div class="image-grid">
+            <div class="image-grid-item">
+                <img src="ua2.jpeg" alt="Comp day">
+                <div class="image-caption">More competition day pictures!</div>
+            </div>
+        </div>
+
+        <div class="image-grid">
+            <div class="image-grid-item">
+                <img src="gameboard.jpg" alt="Gameboard">
+                <div class="image-caption">Gameboard early in the semester</div>
+            </div>
+        </div>
+      
+        <script>
+            fetch('/projects-data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const projects = data.projects || data;
+                    const currentProject = projects.find(p => p.id === 'april-tags');
+                    
+                    if (currentProject && currentProject.tags) {
+                        const tagsDiv = document.getElementById('project-tags');
+                        tagsDiv.innerHTML = currentProject.tags.map(tag => {
+                            const tagClass = 'tag-' + tag.toLowerCase().replace(/\s+/g, '-');
+                            return `<span class="project-thumbnail-tag ${tagClass}">${tag}</span>`;
+                        }).join('');
+                    }
+                });
+        </script>
+    </div>
+
+
+    <div id="project-nav"></div>
+    <script src="/project-nav.js"></script>
+    
+    <!-- LOAD FOOTER -->
+    <div id="footer"></div>
+
+    <script>
+        fetch('../../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+    </script>
+</body>
+</html>
