@@ -1,1 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Windlass - Cat Arase Portfolio</title>
+ 
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        .project-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin: 2rem 0;
+        }
 
+        .project-header > div:first-child {
+            display: flex;
+            flex-direction: column;
+        }
+    
+        .project-header-image {
+            width: 100%;
+            height: auto;
+            background-color: #e0e0e0;
+        }
+
+        .project-info h3 {
+            color: #1a1a1a;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .project-info p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #000000;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #000000;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            opacity: 0.6;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .image-grid-item {
+            text-align: center;
+        }
+
+        .image-grid-item img,
+        .image-grid-item video {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            background-color: #e0e0e0;
+        }
+
+        .image-caption {
+            font-size: 0.95rem;
+            color: #666666;
+            font-style: italic;
+            margin-top: 0.75rem;
+            padding: 0 0.5rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body data-project="windlass">
+    <!-- LOAD HEADER -->
+    <div id="header"></div>
+
+    <script>
+        fetch('../../header.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('header').innerHTML = data);
+    </script>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">        
+        <div class="project-title-row">
+            <div id="project-prev" class="project-nav-slot"></div>
+            <div id="project-category"></div>
+            <div id="project-next" class="project-nav-slot"></div>
+        </div>
+        
+        <h2>Windlass (2022)</h2>
+        <div id="project-tags" class="project-tags-container"></div>
+
+
+        <div class="project-header">
+            <div>
+                <img src="thumbnail.jpg" alt="friction disks" class="project-header-image">
+                <div class="image-caption">Friction disks on shaft</div>
+            </div>
+
+            <div class="project-info">
+                <h3>Description</h3>
+                <p>This is a group casting project for the Pappalardo apprenticeship program. This was a group project where each student in the apprenticeship program was given a few parts of a Herreshoff Anchor Windlass to cast. Due to COVID, there were leftover parts to cast from a previous class. I was responsible for making the pattern, casting, and machining the friction disks. I also was also responsible for packing a stantion leftover from another student in a prior year. The cross bars are water jet and machined steel.</p>
+                <h3>Lessons Learned</h3>
+                <p>The casting for the friction disk came up a little short on the nubs on top. We ended up deciding to weld on a little more. I got a little too excited to start machining and machined the slot in my part before I we welded onto the top (I didn’t do the welding). This was a mistake since I essentially had to re-machine the outer edges of the slot afterwards. 
+I also learned that one of the keys to casting is patience, especially when pulling a mold out of the sand. Baby powder is also super important for keeping the pattern from sticking to the sand. 
+I chose to use the 3-axis prototack to machine the friction disks. This probably should have been done freehanded on the mill and lathe, but I wanted the additional CAM practice. At one point, I did not triple check the tool that the program believed it was using and rammed a drill bit into my foam block (which instantly turned the foam to dust). I now trust the machines even less.</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Project Images</h3>
+        
+        <div class="image-grid">
+
+            <div class="image-grid-item">
+                <img src="NaturalHistory2.jpg" alt="muesum1">
+                <div class="image-caption">Me with one of the dragonfly robots in the American Museum of Natural History in NYC! Visit the Solomon Family Insectarium to go see them!</div>
+            </div>
+
+             <div class="image-grid-item">
+                <img src="naturalHistory1.jpg" alt="museum2">
+                <div class="image-caption">Zoomed in picture of my robot with my name in the exhibit!</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="v1Cad.PNG" alt="CAD">
+                <div class="image-caption">Version 1 CAD design</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="parts_on_sticky_pad.jpg" alt="Version 1 parts">
+                <div class="image-caption">Version 1 carbon fiber parts on sticky pad</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="laser_cut_v2.jpg" alt="Version 2 parts">
+                <div class="image-caption">Version 2 carbon fiber parts</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="test_fit_v2.jpg" alt="Version 2 fits">
+                <div class="image-caption">Testing fits with version 2</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="side_view.jpg" alt="side">
+                <div class="image-caption">Side view of assembled dragonfly</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="transmission_mount.jpg" alt="transmission mount">
+                <div class="image-caption">Transmission mount assembly</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="frame.jpg" alt="frame">
+                <div class="image-caption">Frame without actuators or wings</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="top_view.jpg" alt="top">
+                <div class="image-caption">Top(ish) view</div>
+            </div>
+
+            <div class="image-grid-item">
+                <img src="wings.jpg" alt="wings">
+                <div class="image-caption">Wings</div>
+            </div>
+        
+        </div>
+        <script>
+            fetch('/projects-data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const projects = data.projects || data;
+                    const currentProject = projects.find(p => p.id === 'hammering-robot');
+                    
+                    if (currentProject && currentProject.tags) {
+                        const tagsDiv = document.getElementById('project-tags');
+                        tagsDiv.innerHTML = currentProject.tags.map(tag => {
+                            const tagClass = 'tag-' + tag.toLowerCase().replace(/\s+/g, '-');
+                            return `<span class="project-thumbnail-tag ${tagClass}">${tag}</span>`;
+                        }).join('');
+                    }
+                });
+        </script>
+    </div>
+
+
+    <div id="project-nav"></div>
+    <script src="/project-nav.js"></script>
+    
+    <!-- LOAD FOOTER -->
+    <div id="footer"></div>
+
+    <script>
+        fetch('../../footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+    </script>
+</body>
+</html>
